@@ -19,7 +19,12 @@ from ..dtos.package_dto import PackageItem, PackageItemDetail
 
 class PackageService:
     def get_most_booked_packages(self, count=3):
-        packages = (Package.objects.exclude(data__status=PackageData.Status.FINISHED).annotate(bookings_total=Count('bookings', filter=~Q(bookings__status=Booking.Status.CANCELLED))).order_by('-bookings_total')[:count])
+        packages = (
+            Package.objects
+            .filter(data__status=PackageData.Status.AVAILABLE)
+            .annotate(bookings_total=Count('bookings', filter=~Q(bookings__status=Booking.Status.CANCELLED)))
+            .order_by('-bookings_total')[:count]
+        )
         
         for package in packages:
             package.booking_total = package.bookings_total

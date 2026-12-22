@@ -100,4 +100,10 @@ Start the ASGI server with Daphne (supports both HTTP and WebSockets):
 daphne -p 8000 webapp.asgi:application
 ```
 
+For same networks
+
+```bash
+daphne -b 0.0.0.0 -p 8000 webapp.asgi:application
+```
+
 Once running, open your browser and visit `http://127.0.0.1:8000/public/` (or `http://127.0.0.1:8000/auth/sign-in/`).

@@ -106,7 +106,7 @@
 .packagePhotoWrapper {
     max-height: 250px;
     min-height: 250px;
-    background-color: red;
+    background: linear-gradient(135deg, #d8f3f0 0%, #bae6fd 55%, #e0f2fe 100%);
     position: relative;
 }
 

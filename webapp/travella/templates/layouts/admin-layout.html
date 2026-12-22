@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
@@ -15,24 +15,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="{% static 'css/admin.css' %}" />
   <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}" />
 
   {% block cssFile %}{% endblock cssFile %}
 </head>
 
-<body>
-  <div class="d-flex container-fluid px-0 fs-5" style="min-height: 100vh;">
+<body class="admin-body">
+  <div id="sidebarBackdrop" class="sidebar-backdrop d-lg-none" aria-hidden="true"></div>
+
+  <div class="admin-shell">
     {% include 'includes/admin-sidebar2.html' %}
-    <div class="flex-grow-1 main-content">
-      {% block content %}
-      <h2>Dashboard</h2>
-      <p>This is your main content area.</p>
-      {% endblock %}
+
+    <div class="admin-main-wrapper">
+      <!-- Mobile Topbar -->
+      <header class="admin-mobile-topbar d-lg-none">
+        <div class="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            id="sidebarMobileToggle"
+            class="admin-icon-btn"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <a href="{% url 'dashboard' %}" class="admin-mobile-brand">
+            <span class="admin-brand-mark" style="width: 28px; height: 28px; font-size: 0.875rem;">T</span>
+            <span>Travella</span>
+          </a>
+        </div>
+        <span class="badge text-bg-light border fw-medium">Admin</span>
+      </header>
+
+      <main class="main-content">
+        {% block content %}
+        <h2>Dashboard</h2>
+        <p>This is your main content area.</p>
+        {% endblock %}
+      </main>
     </div>
   </div>
-
-  <!--  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>-->
 
   {% block jsFile %}{% endblock jsFile %}
 

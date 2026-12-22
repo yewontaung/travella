@@ -5,11 +5,48 @@
 
 {% block cssFile %}
 <style>
-
 #chatSetting:hover {
     backdrop-filter: brightness(0.8);
 }
 
+.chat-box {
+    width: 100%;
+    max-width: 820px;
+}
+
+.chat-wrapper-box {
+    height: min(60vh, 420px);
+    min-height: 220px;
+}
+
+.chat-input-bar {
+    position: sticky;
+    bottom: 0;
+    background-color: #ffffff;
+    z-index: 10;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 767.98px) {
+    .chat-page-container {
+        padding-bottom: 0.5rem !important;
+        margin-bottom: 0 !important;
+    }
+    .chat-box {
+        height: calc(100dvh - 88px);
+        max-height: calc(100dvh - 88px);
+    }
+    .chat-wrapper-box {
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+    }
+}
+
+.message {
+    max-width: 85%;
+    word-break: break-word;
+}
 
 .message.sent {
     align-self: end;
@@ -18,7 +55,7 @@
     align-self: start;
     background-color: rgba(176, 232, 252, 0.8) !important;
 }
-</style>    
+</style>
 {% endblock cssFile %}
     
 
@@ -28,18 +65,18 @@
 
 
 {% block content %}
-<div class="container mt-2 pb-5 mb-5">
-    <div class="mt-3">
-        <div class="w-75 mx-auto shadow d-flex flex-column">
-            <div class="d-flex justify-content-between px-3 py-1">
-                <div class="d-flex">
-                    <h5 class="">Chat with us</h5>
+<div class="container mt-2 pb-4 pb-md-5 mb-4 mb-md-5 chat-page-container">
+    <div class="mt-2 mt-md-3">
+        <div class="chat-box mx-auto shadow rounded d-flex flex-column overflow-hidden">
+            <div class="d-flex justify-content-between align-items-center gap-2 px-3 py-2 border-bottom">
+                <div class="d-flex flex-wrap align-items-center gap-1 gap-sm-3">
+                    <h5 class="mb-0">Chat with us</h5>
                     {% if request.user.is_authenticated %}
-                        <span id="limitInfo" class="text-primary df-fs-sm align-self-center ms-3">Your chat limit is {{chat_limit}}.</span>
+                        <span id="limitInfo" class="text-primary df-fs-sm">Your chat limit is {{chat_limit}}.</span>
                     {% endif %}
                 </div>
                 {% if request.user.is_authenticated %}
-                <div class="dropstart align-self-center">
+                <div class="dropstart align-self-center flex-shrink-0">
                     <div class="px-2 py-1 rounded pointer" id="chatSetting" data-bs-toggle="dropdown">
                         <i class="bi bi-three-dots-vertical"></i>
                     </div>
@@ -53,13 +90,13 @@
                 {% endif %}
             </div>
             {% if request.user.is_authenticated %}
-                <div style="height: 400px;" class="overflow-auto" id="chatWrapper">
+                <div class="overflow-auto chat-wrapper-box" id="chatWrapper">
                     <div id="chatLog" data-customer-id="{{request.user.id}}" data-user-type="customer"             
-                        class="pb-3 px-3 d-flex flex-column justify-content-end"
+                        class="py-3 px-3 d-flex flex-column justify-content-end"
                         >
                         {% if chat_messages %}
                             {% for cm in chat_messages %}
-                                <div class="p-2 rounded bg-white shadow-sm mb-3 message {% if cm.sender.id == request.user.id %} sent {% else %} received {% endif %}">
+                                <div class="p-2 px-3 rounded bg-white shadow-sm mb-3 message {% if cm.sender.id == request.user.id %} sent {% else %} received {% endif %}">
                                     <div>{{cm.content}}</div>
                                     <div class="text-end df-fs-sm mt-2 text-muted">{{cm.created_at}}</div>
                                 </div>
@@ -68,19 +105,52 @@
                     </div>
                 </div>
 
-                <div class="bg-transparent">
-                    <div class="d-flex align-items-center py-2 px-2">
-                        <textarea placeholder="Chat with admin" id="chatInput" class="px-4 form-control flex-fill" name="content"></textarea>
-                        <button id="chatSendBtn" class="ms-2 btn df-btn-glass-blue rounded-pill">Send</button>
+                <div class="border-top chat-input-bar">
+                    <div class="d-flex align-items-center gap-2 p-2">
+                        <textarea rows="1" placeholder="Chat with admin" id="chatInput" class="px-3 px-sm-4 form-control flex-fill" name="content"></textarea>
+                        <button id="chatSendBtn" class="btn df-btn-glass-blue rounded-pill px-3 flex-shrink-0">Send</button>
                     </div>
                     <script src="{% static 'js/chat.js' %}"></script>
+                    <script>
+                        (function () {
+                            const chatInput = document.getElementById('chatInput');
+                            const chatWrapper = document.getElementById('chatWrapper');
+                            const chatBox = document.querySelector('.chat-box');
+
+                            function syncMobileViewport() {
+                                if (!chatBox || window.innerWidth >= 768 || !window.visualViewport) return;
+                                const vvHeight = window.visualViewport.height;
+                                const navbar = document.getElementById('navbar');
+                                const navHeight = navbar ? navbar.getBoundingClientRect().height : 64;
+                                const available = Math.max(260, vvHeight - navHeight - 20);
+                                chatBox.style.height = available + 'px';
+                                chatBox.style.maxHeight = available + 'px';
+                                if (chatWrapper) {
+                                    chatWrapper.scrollTop = chatWrapper.scrollHeight;
+                                }
+                            }
+
+                            if (chatInput) {
+                                chatInput.addEventListener('focus', () => {
+                                    setTimeout(() => {
+                                        syncMobileViewport();
+                                        chatInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                    }, 150);
+                                });
+                            }
+
+                            if (window.visualViewport) {
+                                window.visualViewport.addEventListener('resize', syncMobileViewport);
+                            }
+                        })();
+                    </script>
                 </div>
 
             {% else %}
 
-                <div style="height: 400px;" class="d-flex flex-column justify-content-center align-items-center" id="chatWrapper">
+                <div class="d-flex flex-column justify-content-center align-items-center chat-wrapper-box px-3 text-center" id="chatWrapper">
                     <h6>Sign in to chat with us</h6>
-                    <a href="{% url 'sign_in' %}" class="btn btn-primary-main w-25 mt-3 rounded-pill">Sign In</a>
+                    <a href="{% url 'sign_in' %}" class="btn btn-primary-main px-5 mt-3 rounded-pill">Sign In</a>
                 </div>
 
             {% endif %}

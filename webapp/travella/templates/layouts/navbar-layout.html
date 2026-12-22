@@ -1,33 +1,32 @@
 {% load static %}
-<nav id="navbar" class="navbar navbar-expand-lg py-2
-position-sticky sticky-top
-{{cssClass}}
-">
+<nav id="navbar" class="navbar navbar-expand-lg py-2 position-sticky sticky-top {{cssClass}}">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{% url 'discover' %}">
             <div class="logo-icon"><i class="bi bi-compass-fill me-2"></i></div>
             <span class="fw-bold fs-4">Travella</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span
-                class="navbar-toggler-icon"></span></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link active" href="{% url 'discover'%}">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{%url 'customer_packages'%}">Packages</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'review_list'%}">Review</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about_us'%}">About Us</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'contact_us'%}">Contact Us</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'help_support'%}">Help and Support</a></li>
+            <ul class="navbar-nav mx-auto gap-1 gap-lg-0">
+                <li class="nav-item"><a class="nav-link {% if request.path == '/public/' or request.path == '/public/discover/' %}active{% endif %}" href="{% url 'discover'%}">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/packages/' in request.path %}active{% endif %}" href="{%url 'customer_packages'%}">Packages</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/reviews/' in request.path %}active{% endif %}" href="{% url 'review_list'%}">Review</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/about/' in request.path %}active{% endif %}" href="{% url 'about_us'%}">About Us</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/contact/' in request.path %}active{% endif %}" href="{% url 'contact_us'%}">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/help/' in request.path %}active{% endif %}" href="{% url 'help_support'%}">Help and Support</a></li>
             </ul>
 
             {%if request.user.is_authenticated%}
-            <div>
-                <div class="d-flex align-items-center">
+            <div class="mt-3 mt-lg-0 pt-2 pt-lg-0 border-top border-lg-0">
+                <div class="d-flex align-items-center justify-content-between justify-content-lg-end gap-2">
                     <a class="nav-link" href="{% url 'notifications'%}"><i class="fa-regular fa-bell fs-5"></i></a>
 
                     <div class="dropdown">
-                        <span class="nav-link pointer me-3" data-bs-toggle="dropdown"><i class="me-2 fa-solid fa-chevron-down"></i>{{request.user.accountdetail.name}}</span>
-                        <ul class="dropdown-menu shadow border-0">
+                        <span class="nav-link pointer me-2 me-lg-3" data-bs-toggle="dropdown"><i class="me-2 fa-solid fa-chevron-down"></i>{{request.user.accountdetail.name}}</span>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
                             <li><a class="dropdown-item text-brand" href="{% url 'customer_profile' %}"><i class="fa-solid fa-user me-3 text-brand"></i>Profile</a></li>
                             <li><a class="dropdown-item text-brand" href="{% url 'customer_booking_history' %}"><i class="fa-solid fa-list me-3 text-brand"></i>Bookings</a></li>
                             <li><a class="dropdown-item text-brand" href="{% url 'customer_settings' %}"><i class="fa-solid fa-gear me-3 text-brand"></i>Settings</a></li>
@@ -36,14 +35,8 @@ position-sticky sticky-top
                             <i class="fa-solid fa-arrow-right-from-bracket me-3 text-danger"></i>Sign Out</a></li>
                         </ul>
                     </div>
-                    <div style="width: 45px; height: 45px; border-radius: 50%; overflow: hidden;">
-                        <img id="navBarProfileImage" src="
-                        {% if request.user.accountdetail.photo %}
-                        {{request.user.accountdetail.photo.url}}
-                        {% else %}                        
-                        {% static 'images/profile.webp' %}
-                        {% endif %}
-                        "
+                    <div style="width: 45px; height: 45px; border-radius: 50%; overflow: hidden; flex-shrink: 0;">
+                        <img id="navBarProfileImage" src="{% if request.user.accountdetail.photo %}{{request.user.accountdetail.photo.url}}{% else %}{% static 'images/profile.webp' %}{% endif %}"
                             style="width: 100%; height: 100%; object-fit: cover;"
                             alt="">
                     </div>
@@ -54,12 +47,32 @@ position-sticky sticky-top
                 </form>
             </div>
             {% else %}
-            <div class="d-flex align-items-center"><a href="{% url 'sign_in'%}"
-                    class="nav-login-link text-decoration-none text-dark fw-medium me-3">Sign In</a>
+            <div class="d-flex align-items-center justify-content-end gap-2 mt-3 mt-lg-0 pt-2 pt-lg-0 border-top border-lg-0">
+                <a href="{% url 'sign_in'%}" class="nav-login-link text-decoration-none text-dark fw-medium me-2 me-lg-3">Sign In</a>
                 <a href="{% url 'sign_up' %}" class="btn btn-primary-main rounded-pill px-4">Sign Up</a>
             </div>
             {%endif%}
-
         </div>
     </div>
 </nav>
+
+<style>
+    @media (max-width: 991.98px) {
+        #navbar .navbar-collapse {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        #navbar .nav-link {
+            margin: 0;
+        }
+    }
+    @media (min-width: 992px) {
+        #navbar .border-lg-0 {
+            border-top: 0 !important;
+        }
+    }
+</style>

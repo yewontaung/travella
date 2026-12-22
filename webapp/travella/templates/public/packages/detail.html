@@ -105,16 +105,16 @@
 
         {% if dto.photos %}
         <div class="mt-4">
-            <div class="container py-4">
-                <div class="row row-cols-2">
+            <div class="py-3 py-md-4">
+                <div class="row row-cols-1 row-cols-md-2 g-3">
                     <div class="col" style="max-height: 450px;">
                         <div class="h-100 packageImageWrapper overflow-hidden shadow">
                             <img data-num="1" src="{{dto.cover_photo}}" alt="" class="w-100 h-100" style="object-fit: cover;">
                         </div>
                     </div>
                     <div class="col" style="max-height: 450px;">
-                        <div class="container-fluid d-flex align-items-center h-100">
-                            <div class="row row-cols-2 row-gap-3">
+                        <div class="d-flex align-items-center h-100">
+                            <div class="row row-cols-2 g-2 g-md-3 w-100">
                                 {% for p in dto.photos %}
                                     {% if forloop.counter > 1 and forloop.counter <= 5 %}
                                         <div class="col" style="max-height: 225px;">
@@ -135,16 +135,16 @@
         </div>
         {% endif %}
 
-        <div class="mt-5">
-            <div class="row">
-                <div class="col-8">
+        <div class="mt-4 mt-md-5">
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
                     <div>
                         <h4 class="h3">Overview</h4>
-                        <p class="mt-3 pe-3">{{dto.overview}}</p>
+                        <p class="mt-3 pe-lg-3">{{dto.overview}}</p>
                     </div>
                 </div>
 
-                <div class="col-4 d-flex">
+                <div class="col-12 col-lg-4 d-flex">
                     <div class="shadow-sm w-100 rounded px-3 py-3">
                     <!-- <div class="w-100 px-3 py-3"> -->
                     <!-- <div class="shadow rounded w-100 px-3 py-3"> -->
@@ -207,14 +207,14 @@
                 <div class="row row-cols-1 row-gap-3">
                     {% for i in itineraries %}
                     <div class="col">
-                        <div class="container-fluid">
-                            <div class="shadow-sm row dayCard">
-                                <div class="col-4 ps-0">
-                                    <div class="overflow-hidden d-flex justify-content-center align-items-center" style="max-height: 250px;">
+                        <div class="container-fluid px-0">
+                            <div class="shadow-sm row g-0 dayCard overflow-hidden">
+                                <div class="col-12 col-md-4">
+                                    <div class="overflow-hidden d-flex justify-content-center align-items-center h-100" style="max-height: 250px;">
                                         <img src="{{i.image}}" alt="" class="w-100 h-100" style="object-fit: cover;">
                                     </div>
                                 </div>
-                                <div class="py-2 px-4 col-8 overflow-auto">
+                                <div class="py-3 px-3 px-md-4 col-12 col-md-8 overflow-auto">
                                     <div>
                                         <h6>Day {{i.day}} - {{i.title}}</h6>
                                         {% comment %} <span class="text-muted">July 03, 2025</span> {% endcomment %}

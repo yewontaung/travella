@@ -17,24 +17,31 @@
 #uploadBtn:hover {
     backdrop-filter: brightness(0.9);
 }
+
+.profile-avatar {
+    width: clamp(160px, 45vw, 220px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+}
 </style>
 {% endblock cssFile %}
     
 
 {% block content %}
-    <div class="container py-4">
-        <div class="row">
-            <div class="col-4">
-                <div class="shadow rounded px-2 py-3">
+    <div class="container py-3 py-md-4">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="shadow rounded px-3 py-4">
                     <div id="profileImageWrapper" class="text-center position-relative">
                         <div class="position-absolute"
-                        style="top: 0; right: 0; margin-top: -20px;"
+                        style="top: 0; right: 0; margin-top: -12px;"
                         >
                             <form id="profileImageForm" action="{% url 'profile_image_upload' %}" enctype="multipart/form-data" class="d-none">
                                 {% csrf_token %}
                                 <input type="file" name="profileImage" id="profileImageInput">
                             </form>
-                            <div class="rounded px-2 pointer df-text-blue mt-3" id="uploadBtn">
+                            <div class="rounded px-2 pointer df-text-blue mt-2" id="uploadBtn">
                                 
                                 {% if profile_data.profile_image %}
                                     <i class="bi bi-repeat df-text-blue fs-5"></i>
@@ -45,23 +52,23 @@
                             </div>
                             <script src="{% static 'js/c/profile.js' %}"></script>
                         </div>
-                        <div class="overflow-hidden bg-danger mx-auto" style="width: 250px; height: 250px; border-radius: 50%;">
+                        <div class="overflow-hidden mx-auto profile-avatar">
                             <img id="profileImage" src="{% if profile_data.profile_image %} {{profile_data.profile_image}} {% else %} {% static 'images/profile.webp' %} {% endif %}" alt=""
                             style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                     </div>
                     <div class="mt-3">
-                        <div class="d-flex flex-column row-gap-3 px-3 py-2">
-                            <div class="fs-6 fw-bold border-bottom border-primary py-2">{{profile_data.name}}</div>
-                            <div class="fs-6 fw-bold border-bottom border-primary py-2">{{profile_data.email}}</div>
-                            <div class="fs-6 fw-bold border-bottom border-primary py-2">
+                        <div class="d-flex flex-column row-gap-3 px-2 px-sm-3 py-2">
+                            <div class="fs-6 fw-bold border-bottom border-primary py-2 text-break">{{profile_data.name}}</div>
+                            <div class="fs-6 fw-bold border-bottom border-primary py-2 text-break">{{profile_data.email}}</div>
+                            <div class="fs-6 fw-bold border-bottom border-primary py-2 text-break">
                                 {% if profile_data.phone %}
                                     {{profile_data.phone}}
                                 {% else %}
                                     Not added
                                 {% endif %}
                             </div>
-                            <div class="fs-6 fw-bold border-bottom border-primary py-2">
+                            <div class="fs-6 fw-bold border-bottom border-primary py-2 text-break">
                                 {% if profile_data.address %}
                                     {{profile_data.address}}
                                 {% else %}
@@ -72,54 +79,54 @@
                     </div>
                 </div>
             </div>
-            <div class="col-8">
+            <div class="col-12 col-lg-8">
                 <div>
-                    <div class="shadow rounded py-2 px-3">
+                    <div class="shadow rounded py-3 px-3">
                         <div class="fs-5 fw-bold">Your Limits</div>
-                        <div class="container-fluid py-4">
-                            <div class="row row-cols-2">
+                        <div class="container-fluid px-0 py-3">
+                            <div class="row row-cols-1 row-cols-sm-2 g-3">
                                 <div class="col">
-                                    <div class="df-alert df-alert-blue border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-blue border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-blue">{{booking_limit_count}}</div>
-                                        <div class="fs-6 mt-3">Booking Limit</div>
+                                        <div class="fs-6 mt-2">Booking Limit</div>
                                     </div>
                                 </div>
                                 <div class="col">
-                                    <div class="df-alert df-alert-purple border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-purple border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-purple">{{payment_limit_count}}</div>
-                                        <div class="fs-6 mt-3">Payment Limit</div>
+                                        <div class="fs-6 mt-2">Payment Limit</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="shadow rounded py-2 px-3 mt-5">
+                    <div class="shadow rounded py-3 px-3 mt-4">
                         <div class="fs-5 fw-bold">Booking Status</div>
-                        <div class="container-fluid py-4">
-                            <div class="row row-cols-2 row-gap-4">
+                        <div class="container-fluid px-0 py-3">
+                            <div class="row row-cols-1 row-cols-sm-2 g-3">
                                 <div class="col">
-                                    <div class="df-alert df-alert-green border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-green border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-green">{{booking_status.reserved_bookings}}</div>
-                                        <div class="fs-6 mt-3">Reserved</div>
+                                        <div class="fs-6 mt-2">Reserved</div>
                                     </div>
                                 </div>
                                 <div class="col">
-                                    <div class="df-alert df-alert-purple border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-purple border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-purple">{{booking_status.requesting_bookings}}</div>
-                                        <div class="fs-6 mt-3">Requesting</div>
+                                        <div class="fs-6 mt-2">Requesting</div>
                                     </div>
                                 </div>
                                 <div class="col">
-                                    <div class="df-alert df-alert-blue border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-blue border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-blue">{{booking_status.pending_bookings}}</div>
-                                        <div class="fs-6 mt-3">Pending</div>
+                                        <div class="fs-6 mt-2">Pending</div>
                                     </div>
                                 </div>
                                 <div class="col">
-                                    <div class="df-alert df-alert-red border-0 mx-auto p-2 rounded text-center">
+                                    <div class="df-alert df-alert-red border-0 mx-auto p-3 rounded text-center h-100">
                                         <div class="fs-4 fw-bold df-text-red">{{booking_status.cancelled_bookings}}</div>
-                                        <div class="fs-6 mt-3">Cancelled</div>
+                                        <div class="fs-6 mt-2">Cancelled</div>
                                     </div>
                                 </div>
                             </div>
@@ -129,7 +136,7 @@
                         </div>
                     </div>
 
-                    <div class="shadow rounded py-2 px-3 mt-5">
+                    <div class="shadow rounded py-3 px-3 mt-4">
                         <div class="fs-5 fw-bold">Tour Reminders</div>
                         <div class="mt-3 d-flex flex-column row-gap-2">
                             {% if tour_reminders %}

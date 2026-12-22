@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-ga7$h6d4f(f$g-r((i)ohw_(79(8cm0d2kaf#wi-u9l1j235_c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="{% static 'css/c/custom-navbar.css' %}">
   <style>
     .toUp {
-      z-index: 2000px;
+      z-index: 2000;
     }
   </style>
 {% endblock cssFile %}
@@ -29,15 +29,13 @@
       </h2>
 
       <!-- Status Filter -->
-      {% comment %} <div class="d-flex flex-wrap gap-2 mb-4"> {% endcomment %}
-      <div class="btn-group mb-4">
+      <div class="booking-filter-group btn-group mb-4" role="group" aria-label="Booking status filter">
           <button class="btn btn-outline-primary active filter-btn" data-filter="all">All Bookings</button>
           <button class="btn btn-outline-primary filter-btn" data-filter="1">Pending</button>
           <button class="btn btn-outline-primary filter-btn" data-filter="2">Reserved</button>
           <button class="btn btn-outline-primary filter-btn" data-filter="3">Cancelled</button>
           <button class="btn btn-outline-primary filter-btn" data-filter="4">Requesting</button>
       </div>
-      {% comment %} </div> {% endcomment %}
 
       <!-- Booking Cards -->
       <div class="row g-4 mb-5" id="bookingCards">
@@ -120,6 +118,19 @@
     background-color: #0d6efd;
     color: white;
     border-color: #0d6efd;
+  }
+
+  @media (max-width: 767.98px) {
+    .booking-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .booking-filter-group > .btn {
+      flex: 1 1 auto;
+      border-radius: 50rem !important;
+      margin-left: 0 !important;
+    }
   }
 </style>
 
