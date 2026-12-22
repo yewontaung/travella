@@ -3,8 +3,8 @@
     "model": "travella.account",
     "pk": "49ad9809-9b8a-49f2-8bfe-4fea6daa36ff",
     "fields": {
-      "email": "mod@example.com",
-      "password": "pbkdf2_sha256$1000000$b0jTdW3KnYWo4KnjlffxSl$mjFsP8a3UR7L+pOazekueL1fpgKUjaEBLDsbGAge9Vo=",
+      "email": "mod@gmail.com",
+      "password": "pbkdf2_sha256$1500000$XoPlId8gZuY0E0IJxJpXbn$geWSYqjI3fy8Hdw+JOOwJDdvChMTUmz4SxACYra+xfY=",
       "role": "mod",
       "is_active": true,
       "is_staff": true,
@@ -17,8 +17,8 @@
     "model": "travella.account",
     "pk": "8d79a024-cfb4-42f1-8a8d-b9a4ff229a6b",
     "fields": {
-      "email": "admin@example.com",
-      "password": "pbkdf2_sha256$1000000$b0jTdW3KnYWo4KnjlffxSl$mjFsP8a3UR7L+pOazekueL1fpgKUjaEBLDsbGAge9Vo=",
+      "email": "admin@gmail.com",
+      "password": "pbkdf2_sha256$1500000$XoPlId8gZuY0E0IJxJpXbn$geWSYqjI3fy8Hdw+JOOwJDdvChMTUmz4SxACYra+xfY=",
       "role": "admin",
       "is_active": true,
       "is_staff": true,

@@ -3,6 +3,7 @@ import uuid
 from django.db import models
 from django.db.models import Sum
 from travella.domains.models.booking_models import Booking
+from travella.utils.constants import BOOK_BEFORE
 from .abstract_models import AbstractModel
 from .account_models import Account
 
@@ -76,15 +77,19 @@ class PackageData(models.Model):
         self.save()
 
     def check_status(self):
-        # if self.status == PackageData.Status.AVAILABLE:
         if self.status == PackageData.Status.FINISHED:
             return
-        if self.package.departure <= date.today() and self.status != PackageData.Status.FINISHED:
-            self.update_status(PackageData.Status.FINISHED)
-        elif (self.package.data.remaining_tickets == 0 or (self.package.departure - timedelta(10)) <= date.today()) and self.status != PackageData.Status.UNAVAILABLE:
-            self.update_status(PackageData.Status.UNAVAILABLE)
-        elif self.package.data.remaining_tickets > 0:
-            self.update_status(PackageData.Status.AVAILABLE)
+
+        today = date.today()
+        if self.package.departure <= today:
+            target_status = PackageData.Status.FINISHED
+        elif self.remaining_tickets <= 0 or (self.package.departure - timedelta(days=BOOK_BEFORE)) <= today:
+            target_status = PackageData.Status.UNAVAILABLE
+        else:
+            target_status = PackageData.Status.AVAILABLE
+
+        if self.status != target_status:
+            self.update_status(target_status)
 
 class Itinerary(models.Model):
     package = models.ForeignKey(Package, on_delete=models.CASCADE, related_name='itineraries')

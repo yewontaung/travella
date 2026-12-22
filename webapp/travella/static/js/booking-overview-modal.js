@@ -49,6 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 async function fetchOverview(id = '2bb6db72-0b6b-4bc2-b736-5642a09eac92') {    
-    const resp = await fetch(`http://127.0.0.1:8000/test/overview/${id}`)
+    const resp = await fetch(`/test/overview/${id}`)
     return await resp.json()
 }

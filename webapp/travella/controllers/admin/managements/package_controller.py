@@ -13,7 +13,6 @@ from travella.domains.models.tour_models import Package, Category
 from travella.dtos.package_search import PackageSearch
 from travella.services import itinerary_service
 from travella.services.auth_user import get_auth_user
-from travella.tests.tests import load_package_data
 
 
 
@@ -37,8 +36,6 @@ def booking_overview(requset:HttpRequest, id:uuid) -> JsonResponse:
 
 # packages/ GET
 def list(request: HttpRequest) -> HttpResponse:
-    load_package_data()
-
     result = packageService.search_list(PackageSearch(request))
     # items = packageService.search(request.GET)
     items = result.items

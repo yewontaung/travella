@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 async function fetchNewCode(cid) {
-    const resp = await fetch(`http://127.0.0.1:8000/admins/packages/new-code?cid=${cid}`)
+    const resp = await fetch(`/admins/packages/new-code?cid=${cid}`)
     const data = await resp.json()
     return [data.newCode, data.cname]
 }

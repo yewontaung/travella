@@ -28,6 +28,11 @@ class PackageItem:
     @staticmethod
     def of(package: Package) -> "PackageItem":
         package.data.check_status()
+        bookings = getattr(package, '_booking_count', None)
+        if bookings is None:
+            bookings = package.booking_count
+        total_bookings = getattr(package, '_total_bookings', None)
+        is_deletable = (total_bookings == 0) if total_bookings is not None else package.is_deletable
         return PackageItem(
             id=package.id,
             code=package.code,
@@ -38,9 +43,9 @@ class PackageItem:
             tickets=package.total_tickets,
             status=package.data.status,
             price=package.price,
-            bookings=package.booking_count,
+            bookings=bookings,
             remaining_tickets=package.data.remaining_tickets,
-            is_deletable=package.is_deletable,
+            is_deletable=is_deletable,
         )
 
 

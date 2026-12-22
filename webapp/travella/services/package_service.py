@@ -2,10 +2,10 @@ from datetime import date, timedelta
 import uuid
 from django.http import QueryDict
 from django.db import transaction
-from django.db.models import Q, QuerySet
+from django.db.models import Count, Q, QuerySet, Sum
+from django.db.models.functions import Coalesce
 from django.core.files.uploadedfile import UploadedFile
 from django.core.paginator import Paginator, Page
-from django.db.models import Sum
 from travella.domains.models.account_models import Account
 from travella.dtos.package_card import PackageCard, PackageDetail
 from travella.dtos.package_form import PackageForm
@@ -16,7 +16,6 @@ from travella.utils.pagination import SIZE, PaginationResult
 from ..domains.models.booking_models import Booking
 from ..domains.models.tour_models import Category, Package, PackageData, Photo
 from ..dtos.package_dto import PackageItem, PackageItemDetail
-from django.db.models import Count
 
 class PackageService:
     def get_most_booked_packages(self, count=3):
@@ -63,8 +62,21 @@ class PackageService:
         return f'{prefix}{new_code_str}', cname
 
 
+    def _package_list_queryset(self) -> QuerySet[Package]:
+        return (
+            Package.objects
+            .select_related('category', 'data')
+            .annotate(
+                _booking_count=Coalesce(
+                    Sum('bookings__ticket_count', filter=~Q(bookings__status=Booking.Status.CANCELLED)),
+                    0,
+                ),
+                _total_bookings=Count('bookings', distinct=True),
+            )
+        )
+
     def get_all(self) -> list[PackageItem]:
-        packages = Package.objects.all()
+        packages = self._package_list_queryset()
         items = [PackageItem.of(p) for p in packages]
         return items
 
@@ -77,7 +89,7 @@ class PackageService:
         return [p.image.url for p in photos]
 
     def search_list(self, search:PackageSearch) -> PaginationResult:
-        packages = Package.objects.filter(search.filter()).order_by('-created_at')
+        packages = self._package_list_queryset().filter(search.filter()).order_by('-created_at')
         paginator = Paginator(packages, 6)
         return PaginationResult(search.page, paginator, PackageItem.of)
 
@@ -131,7 +143,12 @@ class PackageService:
             package.delete()
 
     def search_for_customer(self, search:PublicPackageSearch)  -> PaginationResult:
-        packages = Package.objects.filter(Q(data__status=PackageData.Status.AVAILABLE) & search.filter()).order_by('-created_at')
+        packages = (
+            Package.objects
+            .select_related('category', 'location', 'data')
+            .filter(Q(data__status=PackageData.Status.AVAILABLE) & search.filter())
+            .order_by('-created_at')
+        )
         pagination = Paginator(packages, SIZE)
         paginationResult = PaginationResult(search.page, pagination, PackageCard.of)
         return paginationResult
